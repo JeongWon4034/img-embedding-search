@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FashionCLIP 데모 · 후루츠패밀리</title>
+  <style>
+    :root {
+      --bg: #0f1115; --panel: #171a21; --card: #1e222b; --line: #2a2f3a;
+      --text: #e8eaed; --sub: #9aa2af; --accent: #6c8cff; --chip: #2a3350;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    header {
+      padding: 18px 24px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    header h1 { font-size: 18px; margin: 0; }
+    header .status { font-size: 13px; color: var(--sub); }
+    select {
+      background: var(--card); color: var(--text); border: 1px solid var(--line);
+      padding: 7px 10px; border-radius: 8px; font-size: 14px;
+    }
+    .layout { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 0; height: calc(100vh - 61px); }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; height: auto; } }
+    .col { overflow-y: auto; padding: 18px 24px; }
+    .col.left { border-right: 1px solid var(--line); }
+    .col h2 { font-size: 14px; color: var(--sub); text-transform: uppercase;
+      letter-spacing: .5px; margin: 4px 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: .15s; position: relative;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+    .card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #222; }
+    .card .meta { padding: 8px 9px; }
+    .card .title { font-size: 12px; line-height: 1.3; height: 31px; overflow: hidden; }
+    .card .brand { font-size: 11px; color: var(--sub); margin-top: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card .price { font-size: 12px; font-weight: 600; margin-top: 4px; }
+    .card .score { position: absolute; top: 6px; left: 6px; background: var(--accent);
+      color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px; }
+    .hero { display: flex; gap: 18px; margin-bottom: 8px; flex-wrap: wrap; }
+    .hero img { width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: 14px;
+      border: 1px solid var(--line); background: #222; }
+    .hero .info { flex: 1; min-width: 200px; }
+    .hero .info h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+    .hero .info .b { color: var(--sub); font-size: 14px; }
+    .hero .info .p { font-size: 22px; font-weight: 700; margin: 10px 0; }
+    .hero .info a { color: var(--accent); font-size: 13px; text-decoration: none; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+    .tag { background: var(--chip); border-radius: 20px; padding: 6px 12px; font-size: 13px; }
+    .tag b { color: var(--accent); margin-right: 5px; font-weight: 600; }
+    .empty { color: var(--sub); padding: 40px 0; text-align: center; }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧥 FashionCLIP 데모</h1>
+    <span class="status" id="status">로딩 중…</span>
+    <span style="flex:1"></span>
+    <label style="font-size:13px;color:var(--sub)">카테고리
+      <select id="category"><option value="">전체</option></select>
+    </label>
+  </header>
+
+  <div class="layout">
+    <div class="col left">
+      <h2>상품 선택 (클릭)</h2>
+      <div class="grid" id="productGrid"></div>
+    </div>
+    <div class="col right">
+      <div id="detail">
+        <div class="empty">← 왼쪽에서 상품을 클릭하면<br/>자동 태그와 비슷한 상품이 여기에 나옵니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = location.origin;
+    const CATS = ["상의","아우터","하의","신발","가방","모자","액세서리","주얼리","치마","원피스","향수","라이프","굿즈"];
+    let selectedId = null;
+
+    const won = n => (typeof n === "number") ? n.toLocaleString() + "원" : "-";
+
+    function cardHTML(p, score) {
+      const badge = score != null ? `<span class="score">${score.toFixed(2)}</span>` : "";
+      return `<div class="card ${p.id===selectedId?'selected':''}" data-id="${p.id}">
+        ${badge}
+        <img loading="lazy" src="${p.thumbnail||''}" onerror="this.style.opacity=.2"/>
+        <div class="meta">
+          <div class="title">${p.title||''}</div>
+          <div class="brand">${p.brand||''}</div>
+          <div class="price">${won(p.price)}</div>
+        </div>
+      </div>`;
+    }
+
+    async function loadHealth() {
+      const h = await (await fetch(`${API}/api/health`)).json();
+      document.getElementById("status").textContent =
+        `임베딩 ${h.embedded_products}개 · 태그 ${h.tagged_products}개`;
+    }
+
+    async function loadProducts() {
+      const cat = document.getElementById("category").value;
+      const url = `${API}/api/products?limit=60${cat?`&category=${encodeURIComponent(cat)}`:""}`;
+      const data = await (await fetch(url)).json();
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = data.products.map(p => cardHTML(p)).join("") ||
+        `<div class="empty">상품이 없습니다.</div>`;
+      grid.querySelectorAll(".card").forEach(c =>
+        c.onclick = () => selectProduct(c.dataset.id));
+    }
+
+    async function selectProduct(id) {
+      selectedId = id;
+      document.querySelectorAll("#productGrid .card").forEach(c =>
+        c.classList.toggle("selected", c.dataset.id === id));
+      const detail = document.getElementById("detail");
+      detail.innerHTML = `<div class="empty">불러오는 중…</div>`;
+
+      const data = await (await fetch(`${API}/api/similar/${id}?topk=12`)).json();
+      const b = data.base, t = b.tags || {};
+      const tagRow = t.item ? `<div class="tags">
+        <span class="tag"><b>색상</b>${t.color||'-'}</span>
+        <span class="tag"><b>아이템</b>${t.item||'-'}</span>
+        <span class="tag"><b>패턴</b>${t.pattern||'-'}</span>
+        <span class="tag"><b>스타일</b>${t.style||'-'}</span>
+      </div>` : `<div class="empty" style="padding:10px 0">태그 데이터 없음</div>`;
+
+      detail.innerHTML = `
+        <div class="hero">
+          <img src="${b.thumbnail||''}" onerror="this.style.opacity=.2"/>
+          <div class="info">
+            <h3>${b.title||''}</h3>
+            <div class="b">${b.brand||''} · ${b.category||''}</div>
+            <div class="p">${won(b.price)}</div>
+            <a href="${b.url}" target="_blank">상품 페이지 열기 ↗</a>
+            <h2 style="margin-top:16px">🏷️ FashionCLIP 자동 태그</h2>
+            ${tagRow}
+          </div>
+        </div>
+        <hr class="divider"/>
+        <h2>🔍 비슷한 상품 Top ${data.results.length}</h2>
+        <div class="grid">
+          ${data.results.map(p => cardHTML(p, p.score)).join("")}
+        </div>`;
+      detail.querySelectorAll(".card").forEach(c =>
+        c.onclick = () => { selectProduct(c.dataset.id);
+          document.querySelector(".col.right").scrollTo({top:0,behavior:"smooth"}); });
+    }
+
+    // init
+    const sel = document.getElementById("category");
+    CATS.forEach(c => sel.insertAdjacentHTML("beforeend", `<option value="${c}">${c}</option>`));
+    sel.onchange = loadProducts;
+    loadHealth();
+    loadProducts();
+  </script>
+</body>
+</html>

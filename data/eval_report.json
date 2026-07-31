@@ -1,0 +1,1175 @@
+{
+  "generated_at": "2026-07-31T10:10:18",
+  "model": "patrickjohncyh/fashion-clip",
+  "corpus": {
+    "items": 1559,
+    "dim": 512
+  },
+  "precision": {
+    "n_queries": 1559,
+    "precision_category": {
+      "P@1": 0.8582,
+      "P@5": 0.8287,
+      "P@10": 0.8019
+    },
+    "precision_brand": {
+      "P@1": 0.2649,
+      "P@5": 0.1932,
+      "P@10": 0.1506
+    },
+    "baseline_category": 0.0763,
+    "baseline_brand": 0.0068,
+    "per_category_p5": {
+      "가방": 0.9367,
+      "굿즈": 0.795,
+      "라이프": 0.8783,
+      "모자": 0.9183,
+      "상의": 0.665,
+      "신발": 0.93,
+      "아우터": 0.8333,
+      "액세서리": 0.7294,
+      "원피스": 0.65,
+      "주얼리": 0.84,
+      "치마": 0.7983,
+      "하의": 0.8717,
+      "향수": 0.9267
+    },
+    "top1_score": {
+      "mean": 0.7436,
+      "p10": 0.6235,
+      "p50": 0.75,
+      "p90": 0.8477
+    },
+    "score_separation": {
+      "same_category": {
+        "mean": 0.5131,
+        "p50": 0.5162,
+        "p90": 0.6676
+      },
+      "diff_category": {
+        "mean": 0.3876,
+        "p50": 0.3825,
+        "p90": 0.5181,
+        "p99": 0.6323
+      }
+    },
+    "showcase": [
+      {
+        "query": {
+          "id": "9158860",
+          "title": "[S] SS15 Saint Laurent ‘Psych Rock’",
+          "brand": "Saint Laurent",
+          "category": "상의"
+        },
+        "results": [
+          {
+            "id": "9875805",
+            "title": "AURALEE Super Hard Twist 니트",
+            "brand": "Auralee",
+            "category": "상의",
+            "score": 0.7605
+          },
+          {
+            "id": "8200564",
+            "title": "(3XL) ACG 로고 크루넥 맨투맨",
+            "brand": "Nike ACG",
+            "category": "상의",
+            "score": 0.749
+          },
+          {
+            "id": "9911023",
+            "title": "AURALEE SEAMLESS L/S TEE (BLACK)",
+            "brand": "Auralee",
+            "category": "상의",
+            "score": 0.7281
+          },
+          {
+            "id": "3964220",
+            "title": "로드존그레이 타이디 피셔맨 크루넥 니트 그레이쉬 베이지 M 100 새상품",
+            "brand": "LORD JOHN GREY",
+            "category": "상의",
+            "score": 0.7106
+          },
+          {
+            "id": "9795883",
+            "title": "[LARGE] WOODLAND ECWCS GORE-TEX jacket",
+            "brand": "Military",
+            "category": "아우터",
+            "score": 0.7055
+          },
+          {
+            "id": "9965914",
+            "title": "브랜디멜빌 라리사 레이스 그레이 화이트 롱슬리브 긴팔 티셔츠 새상품",
+            "brand": "BRANDY MELVILLE",
+            "category": "상의",
+            "score": 0.6991
+          },
+          {
+            "id": "8994536",
+            "title": "[M] 메종 마르지엘라 울 니트",
+            "brand": "Maison Margiela",
+            "category": "상의",
+            "score": 0.6883
+          },
+          {
+            "id": "10104802",
+            "title": "릭오웬스 다크쉐도우 마운틴 후드집업 16ss",
+            "brand": "Rick Owens Drkshdw",
+            "category": "아우터",
+            "score": 0.6868
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "9690184",
+          "title": "(희귀)베이프 BAPE 02s/s 니고 드리즐러 풀 집 자켓 L 정품",
+          "brand": "Bape",
+          "category": "아우터"
+        },
+        "results": [
+          {
+            "id": "4692756",
+            "title": "구찌 X 아디다스 23s/s 트랙탑 져지 택만 뗀 새거",
+            "brand": "Gucci",
+            "category": "아우터",
+            "score": 0.7998
+          },
+          {
+            "id": "10111178",
+            "title": "L) 드리스반노튼 스투시 바시티자켓",
+            "brand": "Dries Van Noten",
+            "category": "아우터",
+            "score": 0.7698
+          },
+          {
+            "id": "4692653",
+            "title": "90's 스타터 샌프란시스코 포티나이너스 새틴 바시티 자켓 XL",
+            "brand": "Starter",
+            "category": "아우터",
+            "score": 0.7529
+          },
+          {
+            "id": "10089381",
+            "title": "XL 나이키 맨체스터유나이티드 맨유 10-11시즌 트레이닝 트랙탑 져지",
+            "brand": "Nike",
+            "category": "아우터",
+            "score": 0.6922
+          },
+          {
+            "id": "9735772",
+            "title": "발망 11SS 세이프티 핀 성조기 데님 자켓",
+            "brand": "Balmain",
+            "category": "아우터",
+            "score": 0.6904
+          },
+          {
+            "id": "10111323",
+            "title": "나이키 인터밀란 트랙탑 자켓 블루 105 XL",
+            "brand": "Nike",
+            "category": "아우터",
+            "score": 0.6775
+          },
+          {
+            "id": "10109726",
+            "title": "칼하트 OG 액티브 라이너 카모 덕 자카드, 그린 (S)",
+            "brand": "Carhartt Wip",
+            "category": "아우터",
+            "score": 0.6769
+          },
+          {
+            "id": "9165830",
+            "title": "YMCLKY IPFU 바람막이 블랙 s 정품",
+            "brand": "YMCL KY",
+            "category": "아우터",
+            "score": 0.6616
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "5231048",
+          "title": "구찌 크루즈 화이트 데님 숏 팬츠 m",
+          "brand": "Gucci",
+          "category": "하의"
+        },
+        "results": [
+          {
+            "id": "9267340",
+            "title": "(희귀)90's 아카데믹스 올드스쿨 엠브로이더리드 와이드 데님 팬츠 34",
+            "brand": "Akademiks",
+            "category": "하의",
+            "score": 0.7621
+          },
+          {
+            "id": "10035025",
+            "title": "캐피탈 잼스톤 쇼트팬츠 판매합니다. [36]",
+            "brand": "KAPITAL",
+            "category": "하의",
+            "score": 0.7298
+          },
+          {
+            "id": "9267615",
+            "title": "00's 니시키 트라이벌 드래곤 엠브로이더리드 와이드 데님팬츠 40",
+            "brand": null,
+            "category": "하의",
+            "score": 0.7297
+          },
+          {
+            "id": "10111056",
+            "title": "[XL]폴로 프랩스터 치노반바지(화이트)",
+            "brand": "Polo Ralph Lauren",
+            "category": "하의",
+            "score": 0.7272
+          },
+          {
+            "id": "10107201",
+            "title": "Mpa Bag Pants M사이즈 판매",
+            "brand": "PLASTICPRODUCT",
+            "category": "하의",
+            "score": 0.7268
+          },
+          {
+            "id": "10111015",
+            "title": "90s Lee Vintage Beige Twill Cotton Pants",
+            "brand": "Lee",
+            "category": "하의",
+            "score": 0.7132
+          },
+          {
+            "id": "10105562",
+            "title": "90s 빈티지 올드 스투시 Stussy 립스탑 코튼 쇼츠 반바지 32",
+            "brand": "Stussy",
+            "category": "하의",
+            "score": 0.7068
+          },
+          {
+            "id": "8591956",
+            "title": "브랜디멜빌 아일렛 화이트 파자마 팬츠 긴바지",
+            "brand": "BRANDY MELVILLE",
+            "category": "하의",
+            "score": 0.7058
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "4425690",
+          "title": "로로피아나 스웨이드 뮬 블랙 250",
+          "brand": "Loro Piana",
+          "category": "신발"
+        },
+        "results": [
+          {
+            "id": "7767604",
+            "title": "생로랑 뭉크스트랩 클리퍼 41",
+            "brand": "Saint Laurent",
+            "category": "신발",
+            "score": 0.6691
+          },
+          {
+            "id": "10097187",
+            "title": "SHINYA KOZUKA 신야 코즈카 이지 티롤리안 레더 뮬",
+            "brand": "Shinya Kozuka",
+            "category": "신발",
+            "score": 0.6671
+          },
+          {
+            "id": "10108823",
+            "title": "마르지엘라 더비 42",
+            "brand": "Maison Margiela",
+            "category": "신발",
+            "score": 0.6656
+          },
+          {
+            "id": "10025354",
+            "title": "구찌 홀스빗 로퍼",
+            "brand": "Gucci",
+            "category": "신발",
+            "score": 0.6556
+          },
+          {
+            "id": "9816695",
+            "title": "MM6 레더 샌들",
+            "brand": "MM6",
+            "category": "신발",
+            "score": 0.6541
+          },
+          {
+            "id": "10079806",
+            "title": "구찌 프린지 홀스빗 로퍼",
+            "brand": "Gucci",
+            "category": "신발",
+            "score": 0.6535
+          },
+          {
+            "id": "10107123",
+            "title": "Celine hedi slimane runway sneakers ",
+            "brand": "Celine",
+            "category": "신발",
+            "score": 0.6388
+          },
+          {
+            "id": "9717854",
+            "title": "디올 데님티어스 뮬 로퍼  42",
+            "brand": "Dior",
+            "category": "신발",
+            "score": 0.6327
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "10082826",
+          "title": "2018 Eastpak Andy Warhol Flower Backpack",
+          "brand": "Eastpak",
+          "category": "가방"
+        },
+        "results": [
+          {
+            "id": "9993080",
+            "title": "00‘s Diesel Cross Pattern Backpack",
+            "brand": "Diesel",
+            "category": "가방",
+            "score": 0.804
+          },
+          {
+            "id": "10057190",
+            "title": "MCM 비세토스 스타크 스터드 백팩 L",
+            "brand": "MCM",
+            "category": "가방",
+            "score": 0.7303
+          },
+          {
+            "id": "9976022",
+            "title": "츠모리치사토 x 레스포삭 콜라보 핑크 리본 패턴 백팩",
+            "brand": "Tsumori Chisato",
+            "category": "가방",
+            "score": 0.7282
+          },
+          {
+            "id": "8609535",
+            "title": "pure white flower frill bagpack",
+            "brand": "The North Face",
+            "category": "가방",
+            "score": 0.7159
+          },
+          {
+            "id": "9931885",
+            "title": "Y’SACCS 요지야마모토 백팩",
+            "brand": "Yohji Yamamoto",
+            "category": "가방",
+            "score": 0.6897
+          },
+          {
+            "id": "9932081",
+            "title": "요지야마모토 y'saccs 도트 럭색 백팩",
+            "brand": "Yohji Yamamoto",
+            "category": "가방",
+            "score": 0.6768
+          },
+          {
+            "id": "561483",
+            "title": "더뮤지엄비지터 2021 스프레이 백팩",
+            "brand": "The Museum Visitor",
+            "category": "가방",
+            "score": 0.6761
+          },
+          {
+            "id": "9931119",
+            "title": "Y’SACCS 요지야마모토 럭색 백팩",
+            "brand": "Yohji Yamamoto",
+            "category": "가방",
+            "score": 0.6758
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "10111189",
+          "title": "Rare 80s 스투시 레더 캡",
+          "brand": "Stussy",
+          "category": "모자"
+        },
+        "results": [
+          {
+            "id": "9861922",
+            "title": "스투시 미드 뎁스 빅 스탁 스냅백 올리브",
+            "brand": "Stussy",
+            "category": "모자",
+            "score": 0.7003
+          },
+          {
+            "id": "10096741",
+            "title": "릭오웬스 다크쉐도우 올레더 볼캡",
+            "brand": "Rick Owens",
+            "category": "모자",
+            "score": 0.6907
+          },
+          {
+            "id": "9406593",
+            "title": "Hysteric Glamour",
+            "brand": "Hysteric Glamour",
+            "category": "모자",
+            "score": 0.6689
+          },
+          {
+            "id": "10064636",
+            "title": "크롬하츠 말굽 캡",
+            "brand": "Chrome Hearts",
+            "category": "모자",
+            "score": 0.6619
+          },
+          {
+            "id": "9909956",
+            "title": "요지야마모토 뉴에라 59fifty",
+            "brand": "Yohji Yamamoto",
+            "category": "모자",
+            "score": 0.6583
+          },
+          {
+            "id": "10094398",
+            "title": "스투시 뉴에라 9Twenty 베이직 트러커 카디널",
+            "brand": "Stussy",
+            "category": "모자",
+            "score": 0.6545
+          },
+          {
+            "id": "9939949",
+            "title": "덤브패치스 머신라인 빈티지 5패널 캡 모자 (구매전 메세지로 컬러)",
+            "brand": "American Vintage",
+            "category": "모자",
+            "score": 0.6525
+          },
+          {
+            "id": "10109163",
+            "title": "P.L.N. 오일스킨 캡",
+            "brand": "P.L.N.",
+            "category": "모자",
+            "score": 0.6489
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "8794336",
+          "title": "비비안웨스트우드 일본 한정판 레드라벨 카드지갑",
+          "brand": "Vivienne Westwood",
+          "category": "액세서리"
+        },
+        "results": [
+          {
+            "id": "9167704",
+            "title": "Vivienne Westwood",
+            "brand": "Vivienne Westwood",
+            "category": "액세서리",
+            "score": 0.6457
+          },
+          {
+            "id": "10079071",
+            "title": "알세라피 (Artherapie) wallet",
+            "brand": "Jean Paul Gaultier",
+            "category": "액세서리",
+            "score": 0.5969
+          },
+          {
+            "id": "8521543",
+            "title": "[새상품] 디젤 트라이포드 지갑 핑크",
+            "brand": "Diesel",
+            "category": "액세서리",
+            "score": 0.5567
+          },
+          {
+            "id": "10104106",
+            "title": "떠그클럽 카프스킨 반지갑",
+            "brand": "Thug Club",
+            "category": "액세서리",
+            "score": 0.5466
+          },
+          {
+            "id": "9579691",
+            "title": "2012 꼼데가르송 무수한 별 카드 지갑",
+            "brand": "Comme des Garcons",
+            "category": "액세서리",
+            "score": 0.5365
+          },
+          {
+            "id": "8802595",
+            "title": "[품절제품/미개봉새상품] toga 토가 레더 카드 지갑",
+            "brand": "Toga",
+            "category": "액세서리",
+            "score": 0.5326
+          },
+          {
+            "id": "9288145",
+            "title": "MM6 MAISON MARGIELA 메종 마르지엘라 재패니즈",
+            "brand": "Maison Margiela",
+            "category": "가방",
+            "score": 0.5236
+          },
+          {
+            "id": "9338031",
+            "title": "[S] 요한나 파르브 롱 스커트 쇼츠",
+            "brand": "Johanna Parv",
+            "category": "치마",
+            "score": 0.5197
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "10078745",
+          "title": "Vaquera Bracelet 바퀘라 스터드 팔찌",
+          "brand": "Vaquera",
+          "category": "주얼리"
+        },
+        "results": [
+          {
+            "id": "10075563",
+            "title": "bazo 1199 x cannnone  다이스 팔찌 (정품) 네고 가능",
+            "brand": "1199 bazo",
+            "category": "액세서리",
+            "score": 0.6742
+          },
+          {
+            "id": "9903290",
+            "title": "90’s 지아니 베르사체 leather belt",
+            "brand": "Versace",
+            "category": "액세서리",
+            "score": 0.6286
+          },
+          {
+            "id": "10098769",
+            "title": "⠀",
+            "brand": "Comme des Garcons Homme",
+            "category": "액세서리",
+            "score": 0.6197
+          },
+          {
+            "id": "9671534",
+            "title": "아워레가시 라돈 레더 키체인 네이비",
+            "brand": "Our Legacy",
+            "category": "주얼리",
+            "score": 0.6003
+          },
+          {
+            "id": "5645257",
+            "title": "토가 풀라 웨스턴 팔찌",
+            "brand": "TOGA PULLA",
+            "category": "주얼리",
+            "score": 0.5985
+          },
+          {
+            "id": "10094051",
+            "title": "BUCKLE WATCH BRACELET 인디언 버클 워치 팔찌",
+            "brand": "Kc,S Leathercraft",
+            "category": "주얼리",
+            "score": 0.5745
+          },
+          {
+            "id": "10111229",
+            "title": "아워레가시 2cm 블랙 레더 벨트 90",
+            "brand": "Our Legacy",
+            "category": "액세서리",
+            "score": 0.5679
+          },
+          {
+            "id": "8663238",
+            "title": "마르지엘라 MM6 리벳 커프 링",
+            "brand": "Maison Margiela",
+            "category": "주얼리",
+            "score": 0.5653
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "9564313",
+          "title": "(S) Comme des Garcons skirt",
+          "brand": "Comme des Garcons",
+          "category": "치마"
+        },
+        "results": [
+          {
+            "id": "6262388",
+            "title": "꼼데가르송 사이드 프릴 스커트",
+            "brand": "Comme des Garcons",
+            "category": "치마",
+            "score": 0.8051
+          },
+          {
+            "id": "9185758",
+            "title": "Yojhi Yamamoto 25SS 패치워크 스커트",
+            "brand": "Yohji Yamamoto",
+            "category": "치마",
+            "score": 0.7954
+          },
+          {
+            "id": "9445577",
+            "title": "* 유일매물 [Y-3] yohji yamamoto skirt",
+            "brand": "Y-3",
+            "category": "치마",
+            "score": 0.7857
+          },
+          {
+            "id": "9292706",
+            "title": "Comme des garçons black skirt",
+            "brand": "Comme des Garcons",
+            "category": "치마",
+            "score": 0.7789
+          },
+          {
+            "id": "9858654",
+            "title": "Comme des garcons pleats skirt",
+            "brand": "Comme des Garcons",
+            "category": "치마",
+            "score": 0.7713
+          },
+          {
+            "id": "9938591",
+            "title": "빅터앤롤프 드레이프 스커트",
+            "brand": "VIKTOR&ROLF",
+            "category": "치마",
+            "score": 0.7624
+          },
+          {
+            "id": "9393673",
+            "title": "꼼데가르송 입체 벌룬스커트 ",
+            "brand": "Comme des Garcons",
+            "category": "치마",
+            "score": 0.7556
+          },
+          {
+            "id": "8584890",
+            "title": "Lemaire wrap skirt 르메르 랩 스커트",
+            "brand": "Lemaire",
+            "category": "치마",
+            "score": 0.7517
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "9305503",
+          "title": "리즈리사 초고전템 히메카지 라떼갸루 앤틱플라워 데싱 쟝스카입니다♡♡",
+          "brand": "LIZ LISA",
+          "category": "원피스"
+        },
+        "results": [
+          {
+            "id": "9703324",
+            "title": "리즈리사 초고전템 히메카지 라떼갸루 앤틱플라워 데싱 쟝스카입니다♡♡",
+            "brand": "LIZ LISA",
+            "category": "원피스",
+            "score": 0.9193
+          },
+          {
+            "id": "9698945",
+            "title": "리즈리사 초고전휘귀템 라떼갸루 플로럴 파워넷 티어드드레스입니다 ♡♡",
+            "brand": "LIZ LISA",
+            "category": "원피스",
+            "score": 0.866
+          },
+          {
+            "id": "9620769",
+            "title": "리즈리사 고전 원피스 헤이세이 히메갸루 양산형 트랄라라 모리걸 핀터깔",
+            "brand": "LIZ LISA",
+            "category": "원피스",
+            "score": 0.7813
+          },
+          {
+            "id": "10041313",
+            "title": "알렉산더 맥퀸 러플 웨이스트 원피스",
+            "brand": "Alexander McQueen",
+            "category": "원피스",
+            "score": 0.7776
+          },
+          {
+            "id": "6391657",
+            "title": "리즈리사 캐미솔 딸기우유 레이스 리본 원피스 히메갸루 로걀 빈티지 갸루",
+            "brand": "LIZ LISA",
+            "category": "원피스",
+            "score": 0.77
+          },
+          {
+            "id": "9756845",
+            "title": "쓰리타임즈 새상품",
+            "brand": "THREETIMES",
+            "category": "원피스",
+            "score": 0.7653
+          },
+          {
+            "id": "10107261",
+            "title": "히스테릭글래머 스컬 레이스원피스",
+            "brand": "Hysteric Glamour",
+            "category": "원피스",
+            "score": 0.7201
+          },
+          {
+            "id": "9835409",
+            "title": "arrow 패치워크 패치 스커트 원피스 2way 레이스 후집 세트 모리걸",
+            "brand": "Arrow",
+            "category": "원피스",
+            "score": 0.7128
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "9741762",
+          "title": "frederic malle music for a while",
+          "brand": "Frederic Malle",
+          "category": "향수"
+        },
+        "results": [
+          {
+            "id": "8475081",
+            "title": "프레드릭 말 포트레이트 오브 어 레이디 50ml",
+            "brand": "Frederic Malle",
+            "category": "향수",
+            "score": 0.7227
+          },
+          {
+            "id": "10059865",
+            "title": "프레드릭말 아크네 스튜디오 오 드 퍼퓸 100ML",
+            "brand": "Frederic Malle",
+            "category": "향수",
+            "score": 0.6521
+          },
+          {
+            "id": "9956929",
+            "title": "프레데릭말 꼴론 앙델레빌 100ml 국문택",
+            "brand": "Frederic Malle",
+            "category": "향수",
+            "score": 0.6507
+          },
+          {
+            "id": "10069764",
+            "title": "프레데릭말 엉빠썽 50ml (면세점/1 뿌)",
+            "brand": "Frederic Malle",
+            "category": "향수",
+            "score": 0.6437
+          },
+          {
+            "id": "9912945",
+            "title": "프렉데릭말 베티버 엑스트라오디네르 향수 100ml 미개봉 새상품 쇼핑백",
+            "brand": "Frederic Malle",
+            "category": "향수",
+            "score": 0.6304
+          },
+          {
+            "id": "9860765",
+            "title": "멜린앤게츠 카나비스 향수+캔들세트(대마향",
+            "brand": "MALIN+GOETZ",
+            "category": "향수",
+            "score": 0.6034
+          },
+          {
+            "id": "9785314",
+            "title": "딥티크 오 드 뚜왈렛 도손 50ml",
+            "brand": "Diptyque",
+            "category": "향수",
+            "score": 0.579
+          },
+          {
+            "id": "9191987",
+            "title": "딥티크 오에도 edt 50ml",
+            "brand": "Diptyque",
+            "category": "향수",
+            "score": 0.5736
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "9452987",
+          "title": "카시오 엑슬림 ex-z70 카시오z70 카메라 디카 빈티지디카",
+          "brand": "Casio",
+          "category": "라이프"
+        },
+        "results": [
+          {
+            "id": "10110262",
+            "title": "조아람디카!! 카시오 엑슬림 z300 디카,디지털카메라",
+            "brand": "Casio",
+            "category": "라이프",
+            "score": 0.7501
+          },
+          {
+            "id": "10090715",
+            "title": "디카 카시오ex-z9",
+            "brand": "Casio",
+            "category": "라이프",
+            "score": 0.7423
+          },
+          {
+            "id": "10094541",
+            "title": "[민트급] 캐논 IXY 900 (IXUS 850)",
+            "brand": "Canon",
+            "category": "라이프",
+            "score": 0.6932
+          },
+          {
+            "id": "8973608",
+            "title": "[A급] 캐논 익서스(IXUS) 160 디카, 디지털카메라 판매",
+            "brand": "Canon",
+            "category": "라이프",
+            "score": 0.6881
+          },
+          {
+            "id": "9941825",
+            "title": "!!풀박스!! 올림푸스 뮤 7020 디카,디지털카메라",
+            "brand": "Olympus",
+            "category": "라이프",
+            "score": 0.6832
+          },
+          {
+            "id": "10111177",
+            "title": "캐논 익서스 135/익시 100f canon ixus135 ixy100f",
+            "brand": "Canon",
+            "category": "라이프",
+            "score": 0.6774
+          },
+          {
+            "id": "9126920",
+            "title": "캐논 IXUS510HS 익서스510 익시1 블랙 디카 카메라 빈티지",
+            "brand": "Canon",
+            "category": "라이프",
+            "score": 0.6741
+          },
+          {
+            "id": "10032911",
+            "title": "파나소닉 Panasonic Lumix DMC-LS80",
+            "brand": "Panasonic",
+            "category": "라이프",
+            "score": 0.6721
+          }
+        ]
+      },
+      {
+        "query": {
+          "id": "10110664",
+          "title": "태국 햄버거 몬치치 대두 키링",
+          "brand": "Monchhichi",
+          "category": "굿즈"
+        },
+        "results": [
+          {
+            "id": "9605087",
+            "title": "고전 원숭이 몬치치",
+            "brand": "Monchhichi",
+            "category": "굿즈",
+            "score": 0.8117
+          },
+          {
+            "id": "9456090",
+            "title": "베비치치 백설공주 (택o)",
+            "brand": "Monchhichi",
+            "category": "굿즈",
+            "score": 0.7874
+          },
+          {
+            "id": "10022212",
+            "title": "(택 ㅇ)이랴스토야 몬치치 희귀몬치치",
+            "brand": "Monchhichi",
+            "category": "굿즈",
+            "score": 0.7871
+          },
+          {
+            "id": "10056779",
+            "title": "고전 병아리 베베치치",
+            "brand": "Monchhichi",
+            "category": "굿즈",
+            "score": 0.7798
+          },
+          {
+            "id": "9341523",
+            "title": "(무배)몬치치 햄버거 버거샵 보이 S 인형 새제품",
+            "brand": "Monchhichi",
+            "category": "굿즈",
+            "score": 0.7668
+          },
+          {
+            "id": "10104533",
+            "title": "수수료❌딸기 몬치치 인형",
+            "brand": "Monchhichi",
+            "category": "굿즈",
+            "score": 0.7529
+          },
+          {
+            "id": "9875231",
+            "title": "(무배)유럽판 몬치치 몬메이트 S 사이즈 인형 새제품",
+            "brand": "Monchhichi",
+            "category": "굿즈",
+            "score": 0.7514
+          },
+          {
+            "id": "9738170",
+            "title": "⭐️할인/7주년 베비치치❤️/완전 레어/ 희귀템 / 택 있음",
+            "brand": "Monchhichi",
+            "category": "굿즈",
+            "score": 0.7504
+          }
+        ]
+      }
+    ]
+  },
+  "duplicates": {
+    "thresholds": {
+      "cos>0.99": 8,
+      "cos>0.98": 8,
+      "cos>0.95": 8
+    },
+    "total_pairs_compared": 1214461,
+    "top_pairs": [
+      {
+        "score": 1.0,
+        "a": {
+          "id": "9824943",
+          "title": "크롬하츠 오렌지 스카프",
+          "brand": "Chrome Hearts",
+          "category": "액세서리"
+        },
+        "b": {
+          "id": "10099148",
+          "title": "크롬하츠 오렌지 스카프",
+          "brand": "Chrome Hearts",
+          "category": "액세서리"
+        }
+      },
+      {
+        "score": 1.0,
+        "a": {
+          "id": "10026749",
+          "title": "리바이스 501 블루",
+          "brand": "Levi's Vintage Clothing",
+          "category": "하의"
+        },
+        "b": {
+          "id": "10026885",
+          "title": "리바이스 501 데님",
+          "brand": "Levi's Vintage Clothing",
+          "category": "하의"
+        }
+      },
+      {
+        "score": 1.0,
+        "a": {
+          "id": "10085526",
+          "title": "빈티지 세이코 5 오토매틱 이너트랙 cal.7009",
+          "brand": "Seiko",
+          "category": "액세서리"
+        },
+        "b": {
+          "id": "9856917",
+          "title": "빈티지 세이코 5 오토매틱 이너트랙 cal.7009",
+          "brand": "Seiko",
+          "category": "액세서리"
+        }
+      },
+      {
+        "score": 1.0,
+        "a": {
+          "id": "10111140",
+          "title": "CA031 2XL 폴로 빅사이즈 90s 홍콩판 스트라이프 반팔 셔츠 남",
+          "brand": "Polo Ralph Lauren",
+          "category": "상의"
+        },
+        "b": {
+          "id": "10110911",
+          "title": "CA031 2XL 폴로 빅사이즈 90s 홍콩판 스트라이프 반팔 셔츠 남",
+          "brand": "Polo Ralph Lauren",
+          "category": "상의"
+        }
+      },
+      {
+        "score": 1.0,
+        "a": {
+          "id": "10072536",
+          "title": "미세키서울 새상품 택있음 ",
+          "brand": "MISEKI SEOUL",
+          "category": "원피스"
+        },
+        "b": {
+          "id": "10085567",
+          "title": "미세키서울\nSlash button flare one piece ",
+          "brand": "MISEKI SEOUL",
+          "category": "원피스"
+        }
+      },
+      {
+        "score": 1.0,
+        "a": {
+          "id": "9537591",
+          "title": "르라보 인센스 9 홈 프래그런스 100ml",
+          "brand": "Le Labo",
+          "category": "향수"
+        },
+        "b": {
+          "id": "7631646",
+          "title": "[오늘만 처분 특가] 르라보 ENCENS 9 홈 룸향수 100ml",
+          "brand": "Le Labo",
+          "category": "향수"
+        }
+      },
+      {
+        "score": 0.9964,
+        "a": {
+          "id": "10061190",
+          "title": "알렉산더 맥퀸 스컬 체인 빅 스카프",
+          "brand": "Alexander McQueen",
+          "category": "액세서리"
+        },
+        "b": {
+          "id": "10075603",
+          "title": "알렉산더 맥퀸 스컬 체인 빅 스카프",
+          "brand": "Alexander McQueen",
+          "category": "액세서리"
+        }
+      },
+      {
+        "score": 0.9928,
+        "a": {
+          "id": "10079124",
+          "title": "Gimaguas 기마구아스 kite dress 카이트 원피스",
+          "brand": "gimaguas",
+          "category": "원피스"
+        },
+        "b": {
+          "id": "10078201",
+          "title": "기마구아스 카이트 원피스 화이트s사이즈 새상품 택없음",
+          "brand": "gimaguas",
+          "category": "원피스"
+        }
+      }
+    ]
+  },
+  "robustness": {
+    "sample_size": 150,
+    "total_queries": 1050,
+    "overall": {
+      "recall@1": 0.9962,
+      "recall@5": 1.0,
+      "median_rank": 1
+    },
+    "per_augmentation": {
+      "jpeg_q30": {
+        "recall@1": 0.9933,
+        "recall@5": 1.0,
+        "median_rank": 1,
+        "cosine_to_original": 0.9722
+      },
+      "resize_25%": {
+        "recall@1": 0.9933,
+        "recall@5": 1.0,
+        "median_rank": 1,
+        "cosine_to_original": 0.9476
+      },
+      "bright_1.4": {
+        "recall@1": 0.9933,
+        "recall@5": 1.0,
+        "median_rank": 1,
+        "cosine_to_original": 0.9518
+      },
+      "dark_0.6": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "median_rank": 1,
+        "cosine_to_original": 0.9593
+      },
+      "crop_85%": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "median_rank": 1,
+        "cosine_to_original": 0.9321
+      },
+      "hflip": {
+        "recall@1": 0.9933,
+        "recall@5": 1.0,
+        "median_rank": 1,
+        "cosine_to_original": 0.939
+      },
+      "rotate_8": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "median_rank": 1,
+        "cosine_to_original": 0.9218
+      }
+    },
+    "failures": [
+      {
+        "augmentation": "bright_1.4",
+        "rank_of_original": 5,
+        "original": {
+          "id": "8015164",
+          "title": "불가리옴니아 크리스탈 린 EDT 100ml",
+          "brand": "Bvlgari",
+          "category": "향수",
+          "score": 0.5736
+        },
+        "top1_instead": {
+          "id": "7113507",
+          "title": "푸에기아 풀페리아 30ml 향수",
+          "brand": "Fueguia 1833",
+          "category": "향수",
+          "score": 0.6191
+        }
+      },
+      {
+        "augmentation": "hflip",
+        "rank_of_original": 3,
+        "original": {
+          "id": "9741762",
+          "title": "frederic malle music for a while",
+          "brand": "Frederic Malle",
+          "category": "향수",
+          "score": 0.704
+        },
+        "top1_instead": {
+          "id": "9956929",
+          "title": "프레데릭말 꼴론 앙델레빌 100ml 국문택",
+          "brand": "Frederic Malle",
+          "category": "향수",
+          "score": 0.7624
+        }
+      },
+      {
+        "augmentation": "jpeg_q30",
+        "rank_of_original": 2,
+        "original": {
+          "id": "9856917",
+          "title": "빈티지 세이코 5 오토매틱 이너트랙 cal.7009",
+          "brand": "Seiko",
+          "category": "액세서리",
+          "score": 0.98
+        },
+        "top1_instead": {
+          "id": "10085526",
+          "title": "빈티지 세이코 5 오토매틱 이너트랙 cal.7009",
+          "brand": "Seiko",
+          "category": "액세서리",
+          "score": 0.98
+        }
+      },
+      {
+        "augmentation": "resize_25%",
+        "rank_of_original": 2,
+        "original": {
+          "id": "9856917",
+          "title": "빈티지 세이코 5 오토매틱 이너트랙 cal.7009",
+          "brand": "Seiko",
+          "category": "액세서리",
+          "score": 0.9381
+        },
+        "top1_instead": {
+          "id": "10085526",
+          "title": "빈티지 세이코 5 오토매틱 이너트랙 cal.7009",
+          "brand": "Seiko",
+          "category": "액세서리",
+          "score": 0.9381
+        }
+      }
+    ]
+  },
+  "elapsed_sec": 88.0
+}

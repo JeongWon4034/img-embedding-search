@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 별도 저장소 (github.com/JeongWon4034/vintage_model) — 여기서는 추적하지 않는다
+vintage_model/
+
+# 로컬 전용 설정
+.claude/settings.local.json
+
+# 다운로드 이미지 (용량 큼 — 재생성 가능)
+images/
+
+# 로그
+logs/*.log
+
+# 대용량 산출물(선택) — 필요하면 주석 처리
+# data/fashionclip_embeddings.npy

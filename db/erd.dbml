@@ -1,0 +1,352 @@
+// ============================================================================
+// 빈티지 라이브 쇼핑 플랫폼 — ERD (DBML)
+// ----------------------------------------------------------------------------
+// ✏️ 편집 방법:
+//   1) https://dbdiagram.io 접속 → 이 파일 내용 전체를 붙여넣기
+//   2) 오른쪽에 ERD가 즉시 그려짐. 왼쪽 코드를 고치면 실시간 반영
+//   3) Export → PostgreSQL / PNG / PDF 로 내보내기 가능
+//   ⚠️ 스키마를 바꾸면 db/schema.sql 과 docs/DB_스키마_최종_v1.0.md 도 함께 수정
+//
+// 표기: [P0]=MVP 필수  [P1]=오픈 전  [P2]=고도화
+// 참고: TEXT+CHECK 로 구현한 상태값은 가독성을 위해 note 에 허용값을 적어둠
+// ============================================================================
+
+//////////////////////////////////////////////////////////////////////////////
+// AUTH — 계정/인증
+//////////////////////////////////////////////////////////////////////////////
+
+Table users {
+  id                bigint       [pk, increment]
+  email             text         [note: 'UNIQUE(부분). 소셜 전용시 null']
+  password_hash     text         [note: '이메일 가입만. bcrypt/argon2']
+  provider          text         [not null, default: 'email', note: 'email/kakao/google']
+  provider_uid      text         [note: '(provider,provider_uid) UNIQUE']
+  nickname          text         [not null]
+  role              text         [not null, default: 'buyer', note: 'buyer/seller/admin — 최소 구분용(전체 RBAC 아님, AUTH-02 제거)']
+  phone             text         [note: '암호화 대상(NFR-08)']
+  phone_verified_at timestamptz
+  status            text         [not null, default: 'active', note: 'active/suspended/withdrawn']
+  created_at        timestamptz  [not null]
+  updated_at        timestamptz  [not null]
+  Note: '[P0] AUTH-01. 회원가입·로그인'
+}
+
+Table seller_profiles {
+  user_id          bigint  [pk, ref: - users.id]
+  business_reg_no  text    [note: '사업자등록번호 — 암호화']
+  mail_order_no    text
+  bank_code        text    [note: '암호화']
+  account_no       text    [note: '암호화']
+  account_holder   text    [note: '암호화']
+  approval_status  text    [not null, default: 'pending', note: 'pending/approved/rejected/suspended']
+  approved_at      timestamptz
+  approved_by      bigint  [ref: > users.id]
+  created_at       timestamptz [not null]
+  updated_at       timestamptz [not null]
+  Note: '[P1] AUTH-03,04. 판매자 입점·정산계좌'
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// LIVE — 방송
+//////////////////////////////////////////////////////////////////////////////
+
+Table broadcasts {
+  id                bigint      [pk, increment]
+  public_id         uuid        [not null, unique, note: 'URL·룸명']
+  seller_id         bigint      [not null, ref: > users.id]
+  title             text        [not null]
+  thumbnail_s3_key  text
+  status            text        [not null, default: 'scheduled', note: 'scheduled/live/ended']
+  scheduled_at      timestamptz
+  started_at        timestamptz
+  ended_at          timestamptz
+  livekit_room      text        [unique]
+  peak_viewers      int         [not null, default: 0, note: '종료시 Redis 카운터 체크포인트']
+  created_at        timestamptz [not null]
+  updated_at        timestamptz [not null]
+  Note: '[P0] LIVE-02,04 / VIEW-03. 실시간 시청자수는 Redis'
+
+  indexes {
+    (status, scheduled_at) [name: 'ix_broadcasts_list']
+  }
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// PROD — 상품
+//////////////////////////////////////////////////////////////////////////////
+
+Table products {
+  id                  bigint      [pk, increment]
+  public_id           uuid        [not null, unique]
+  seller_id           bigint      [not null, ref: > users.id]
+  broadcast_id        bigint      [ref: > broadcasts.id, note: 'NULL 허용 — 방송 종료 후 생존(PROD-06)']
+  title               text        [not null]
+  description         text
+  price               bigint      [not null, note: '원 단위, CHECK>0']
+  attributes          jsonb       [not null, default: '{}', note: '색상/소재/사이즈/브랜드/연식(AI 추출)']
+  condition_note      text
+  defects_confirmed   boolean     [not null, default: false, note: 'PROD-07 하자 고지 확인']
+  thumbnail_s3_key    text
+  status              text        [not null, default: 'draft', note: 'draft/on_sale/reserved/sold/canceled']
+  ai_assisted         boolean     [not null, default: false, note: 'AI-09 배지']
+  broadcast_offset_ms int         [note: 'VOD-03 소개 시점 점프']
+  published_at        timestamptz
+  sold_at             timestamptz
+  created_at          timestamptz [not null]
+  updated_at          timestamptz [not null]
+  Note: '[P0] PROD-01~06. 재고 컬럼 없음(1점물)'
+
+  indexes {
+    (broadcast_id, status) [name: 'ix_products_broadcast']
+    (status, published_at) [name: 'ix_products_shop']
+  }
+}
+
+Table product_images {
+  id          bigint      [pk, increment]
+  product_id  bigint      [not null, ref: > products.id]
+  s3_key      text        [not null]
+  sort_order  int         [not null, default: 0]
+  source      text        [not null, default: 'upload', note: 'keyframe/upload']
+  created_at  timestamptz [not null]
+  Note: '[P0] 상품 이미지 (S3 key만)'
+}
+
+Table product_status_history {
+  id          bigint      [pk, increment]
+  product_id  bigint      [not null, ref: > products.id]
+  from_status text
+  to_status   text        [not null]
+  actor_type  text        [not null, note: 'seller/buyer/system/admin']
+  actor_id    bigint
+  reason      text
+  created_at  timestamptz [not null]
+  Note: '[P0] PROD-03/ADMIN-04. 상태 전이 이력'
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// CHAT — 채팅
+//////////////////////////////////////////////////////////////////////////////
+
+Table chat_messages {
+  id            bigint      [pk, increment]
+  broadcast_id  bigint      [not null, ref: > broadcasts.id]
+  user_id       bigint      [ref: > users.id, note: 'NULL=시스템 메시지']
+  type          text        [not null, default: 'user', note: 'user/system']
+  content       text        [not null]
+  product_id    bigint      [ref: > products.id, note: 'CHAT-02 구매 알림 연결']
+  deleted_at    timestamptz [note: 'P1 모더레이션. 원문 보존']
+  deleted_by    bigint      [ref: > users.id]
+  created_at    timestamptz [not null]
+  Note: '[P0] CHAT-01~03. 배치 INSERT'
+
+  indexes {
+    (broadcast_id, created_at) [name: 'ix_chat']
+  }
+}
+
+Table banned_words {
+  id        bigint      [pk, increment]
+  word      text        [not null, unique]
+  severity  text        [not null, default: 'block', note: 'block/mask']
+  created_at timestamptz [not null]
+  Note: '[P1] CHAT-05 금칙어'
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// AI — 상품 추출  ⭐ AI팀 협업 인터페이스 (draft_json 계약: 문서 §9)
+//////////////////////////////////////////////////////////////////////////////
+
+Table stt_transcripts {
+  id                bigint      [pk, increment]
+  broadcast_id      bigint      [not null, ref: > broadcasts.id]
+  text              text        [not null, note: '트리거 직전 60초 병합본. 실시간 청크는 Redis']
+  window_started_at timestamptz
+  window_ended_at   timestamptz
+  offset_ms_start   int
+  offset_ms_end     int
+  created_at        timestamptz [not null]
+  Note: '[P0] AI-02,04. 트리거 순간 1회 저장'
+}
+
+Table ai_extractions {
+  id                bigint      [pk, increment]
+  broadcast_id      bigint      [not null, ref: > broadcasts.id]
+  product_id        bigint      [ref: > products.id, note: '승인·게시 후 연결']
+  stt_transcript_id bigint      [ref: > stt_transcripts.id, note: '근거 발화(AI-06)']
+  trigger_type      text        [not null, note: 'voice(P0)/button/auto(P1)']
+  keyframe_s3_keys  text        [note: 'TEXT[] — 프레임 2~3장(AI-03)']
+  draft_json        jsonb       [not null, note: 'AI 초안 (문서 §9 계약)']
+  final_json        jsonb       [note: '판매자 수정본 (ADMIN-05 비교쌍)']
+  status            text        [not null, default: 'pending', note: 'pending/approved/rejected/expired']
+  model             text        [not null, note: 'AI-14']
+  prompt_version    text        [not null]
+  confidence        real        [note: 'AI-06 필수']
+  latency_ms        int         [note: 'NFR-04 모니터링']
+  cost_usd_micro    bigint      [note: 'AI-13 비용(마이크로달러)']
+  created_at        timestamptz [not null]
+  decided_at        timestamptz
+  Note: '[P0] AI-03~10. 초안→승인→products 승격'
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// ORD — 구매/결제  ⭐ 중복 판매 0건 (NFR-05)
+//////////////////////////////////////////////////////////////////////////////
+
+Table wishlists {
+  user_id     bigint      [ref: > users.id]
+  product_id  bigint      [ref: > products.id]
+  created_at  timestamptz [not null]
+  indexes {
+    (user_id, product_id) [pk]
+  }
+  Note: '[P0] 위시리스트(장바구니 대체, 명세 §7)'
+}
+
+Table reservations {
+  id          bigint      [pk, increment]
+  product_id  bigint      [not null, ref: > products.id]
+  user_id     bigint      [not null, ref: > users.id]
+  status      text        [not null, default: 'active', note: 'active/expired/converted/canceled']
+  expires_at  timestamptz [not null, note: '생성+3분(ORD-02)']
+  created_at  timestamptz [not null]
+  Note: '[P0] ORD-01~03. ⭐부분유니크 UNIQUE(product_id) WHERE active → 선점 1인'
+}
+
+Table orders {
+  id               bigint      [pk, increment]
+  public_id        uuid        [not null, unique, note: '토스 orderId']
+  product_id       bigint      [not null, ref: > products.id]
+  buyer_id         bigint      [not null, ref: > users.id]
+  seller_id        bigint      [not null, ref: > users.id, note: '비정규화(정산·조회)']
+  reservation_id   bigint      [ref: > reservations.id]
+  amount           bigint      [not null, note: '배송비 무료 → 상품가=결제가']
+  status           text        [not null, default: 'pending_payment', note: 'pending_payment/paid/shipped/delivered/canceled/refunded']
+  payment_key      text        [note: '토스 paymentKey (카드정보 비저장)']
+  recipient_name   text        [note: 'ORD-07 배송지 — 암호화 대상']
+  recipient_phone  text
+  recipient_addr1  text
+  recipient_addr2  text
+  recipient_zip    text
+  paid_at          timestamptz
+  canceled_at      timestamptz
+  created_at       timestamptz [not null]
+  updated_at       timestamptz [not null]
+  Note: '[P0] ORD-04~08. ⭐⭐부분유니크 UNIQUE(product_id) WHERE 활성상태 → 중복판매 물리 0건'
+
+  indexes {
+    (buyer_id, created_at) [name: 'ix_orders_buyer']
+  }
+}
+
+Table payment_events {
+  id               bigint      [pk, increment]
+  order_id         bigint      [ref: > orders.id, note: '매칭 실패 웹훅도 저장']
+  provider         text        [not null, default: 'toss', note: '⚠️ 토스 TEST API']
+  event_type       text        [not null, note: 'PAYMENT.DONE / CANCELED']
+  idempotency_key  text        [not null, unique, note: '⭐ 웹훅 중복 방어']
+  payload          jsonb       [not null, note: '원문 전체']
+  processed_at     timestamptz [note: 'NULL=미처리(재처리 큐)']
+  created_at       timestamptz [not null]
+  Note: '[P0] ORD-05,06. 웹훅 멱등'
+}
+
+Table shipments {
+  id           bigint      [pk, increment]
+  order_id     bigint      [not null, unique, ref: - orders.id]
+  carrier      text
+  tracking_no  text
+  shipped_at   timestamptz
+  delivered_at timestamptz
+  created_at   timestamptz [not null]
+  Note: '[P1] ORD-10 배송정보'
+}
+
+Table settlements {
+  id          bigint      [pk, increment]
+  seller_id   bigint      [not null, ref: > users.id]
+  order_id    bigint      [not null, unique, ref: - orders.id]
+  gross       bigint      [not null]
+  fee         bigint      [not null]
+  net         bigint      [not null]
+  status      text        [not null, default: 'pending', note: 'pending/paid/held']
+  settled_at  timestamptz
+  created_at  timestamptz [not null]
+  Note: '[P1] ORD-12 정산'
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// VOD / ADMIN
+//////////////////////////////////////////////////////////////////////////////
+
+Table recordings {
+  id            bigint      [pk, increment]
+  broadcast_id  bigint      [not null, ref: > broadcasts.id]
+  egress_id     text
+  s3_key        text
+  duration_ms   bigint
+  status        text        [not null, default: 'recording', note: 'recording/done/failed']
+  created_at    timestamptz [not null]
+  Note: '[P1] VOD-01 녹화'
+}
+
+Table reports {
+  id           bigint      [pk, increment]
+  reporter_id  bigint      [not null, ref: > users.id]
+  target_type  text        [not null, note: 'broadcast/product/chat_message/user']
+  target_id    bigint      [not null]
+  reason       text        [not null]
+  status       text        [not null, default: 'open', note: 'open/resolved/dismissed']
+  resolved_by  bigint      [ref: > users.id]
+  created_at   timestamptz [not null]
+  Note: '[P1] ADMIN-02 신고'
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// SEARCH — 이미지 유사도 검색 (pgvector, FashionCLIP 512d)
+//////////////////////////////////////////////////////////////////////////////
+
+Table catalog_items {
+  id            bigint      [pk, increment]
+  source_site   text        [not null, note: '예: fruitsfamily']
+  source_url    text        [not null, unique, note: '증분 크롤링 중복 방지']
+  title         text
+  brand         text
+  category      text
+  price         bigint
+  image_s3_key  text
+  image_hash    text        [note: 'perceptual hash']
+  status        text        [not null, default: 'active', note: 'active/stale/removed']
+  crawled_at    timestamptz
+  created_at    timestamptz [not null]
+  Note: '[P1] 크롤링 외부 상품(검색 코퍼스)'
+}
+
+Table catalog_embeddings {
+  item_id        bigint      [pk, ref: - catalog_items.id]
+  embedding      vector      [not null, note: 'vector(512) FashionCLIP L2정규화 · HNSW cosine']
+  model_version  text        [not null, note: '예: fashionclip-v1']
+  created_at     timestamptz [not null]
+  Note: '[P1] 외부 카탈로그 임베딩'
+}
+
+Table product_embeddings {
+  product_id     bigint      [pk, ref: - products.id]
+  embedding      vector      [not null, note: 'vector(512) · HNSW cosine']
+  model_version  text        [not null]
+  created_at     timestamptz [not null]
+  Note: '[P1] 자사 상품 임베딩 (AI-12 중복방지 + 비슷한상품)'
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// 도메인 그룹 (dbdiagram 색상 구분)
+//////////////////////////////////////////////////////////////////////////////
+
+TableGroup AUTH   { users seller_profiles }
+TableGroup LIVE   { broadcasts recordings }
+TableGroup PROD   { products product_images product_status_history }
+TableGroup CHAT   { chat_messages banned_words }
+TableGroup AI     { stt_transcripts ai_extractions }
+TableGroup ORD    { wishlists reservations orders payment_events shipments settlements }
+TableGroup ADMIN  { reports }
+TableGroup SEARCH { catalog_items catalog_embeddings product_embeddings }
